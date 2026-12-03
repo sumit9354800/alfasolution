@@ -184,8 +184,8 @@ export default async function PricingPage() {
       <PageIntro
         crumbs={[{ label: "Pricing" }]}
         title="Website & app development packages and prices in India"
-        image={PHOTOS.web}
-        media={PHOTOS.app}
+        image={"/pricing/pricing-bg.png"}
+        media={"/pricing/pricing-card.png"}
         mediaAlt="Website and mobile app designs"
         lede={`Clear packages with a fixed scope. Choose one and pay online, or ask for a quote tailored to your project. Every payment gets an instant ${taxLabel} invoice.`}
       >

@@ -108,7 +108,7 @@ export default async function AboutPage() {
             <h2 className="display-md max-w-md">{about.storyTitle}</h2>
             <div className="relative mt-8 hidden aspect-[4/3] overflow-hidden rounded-[var(--radius-frame)] lg:block">
               <Image
-                src={PHOTOS.design}
+                src={'/about/values.png'}
                 alt="Brand and interface design in progress"
                 fill
                 sizes="480px"

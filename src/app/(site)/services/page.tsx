@@ -32,7 +32,7 @@ export default async function ServicesPage() {
     <>
       <PageIntro
         image={PHOTOS.workspace}
-        media={PHOTOS.app}
+        media={"service/service-card.png"}
         mediaAlt="Mobile app and dashboard designs"
         crumbs={[{ label: "Services" }]}
         title="Website, app & software development services in India"

@@ -93,8 +93,8 @@ export default async function BlogPage({ searchParams }: Props) {
       <PageIntro
         crumbs={[{ label: "Insights" }]}
         title="Website, app & SEO guides for Indian businesses"
-        image={PHOTOS.design}
-        media={PHOTOS.design}
+        image={"/blog/blog-bg.png"}
+        media={"/blog/blog-card.png"}
         mediaAlt="Design work in progress on a desktop screen"
         lede="Practical notes on planning, designing, building and growing websites and digital products — with real costs and timelines for India."
       >
