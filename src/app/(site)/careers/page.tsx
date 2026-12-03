@@ -1,9 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/server/seo";
 import { env } from "@/server/env";
 import { EMPLOYMENT_TYPES, WORK_MODES, listOpenDepartments, listOpenJobs } from "@/server/repos/careers";
 import { PageIntro } from "@/components/site/blocks";
+import { PHOTOS } from "@/components/site/images";
 import { JsonLd } from "@/components/site/JsonLd";
 import { ApplyForm } from "@/components/site/ApplyForm";
 
@@ -44,6 +46,9 @@ export default async function CareersPage({ searchParams }: Props) {
       <PageIntro
         crumbs={[{ label: "Careers" }]}
         title="Web development & design careers in India"
+        image={PHOTOS.team}
+        media={PHOTOS.team}
+        mediaAlt="Our team working together in the studio"
         lede="Build things people actually use. We’re a small studio that ships real websites and apps for businesses across India — if you care about craft and like seeing your work go live, we’d like to hear from you."
       >
         <div className="flex flex-wrap gap-3">
@@ -53,13 +58,30 @@ export default async function CareersPage({ searchParams }: Props) {
       </PageIntro>
 
       <section className="bg-white">
-        <div className="container-site grid gap-8 py-16 sm:grid-cols-2 lg:grid-cols-4">
-          {PERKS.map(([title, body]) => (
-            <div key={title} className="border-t border-line pt-5">
-              <h2 className="text-lg">{title}</h2>
-              <p className="mt-2 text-[0.95rem] leading-relaxed text-slate">{body}</p>
+        <div className="container-site grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-2">
+          <div className="grid grid-cols-2 gap-4">
+            <div className="relative col-span-2 aspect-[16/9] overflow-hidden rounded-[var(--radius-frame)]">
+              <Image src={PHOTOS.workspace} alt="A developer at work in our studio" fill sizes="(max-width: 1024px) 100vw, 560px" className="object-cover" />
             </div>
-          ))}
+            <div className="relative aspect-square overflow-hidden rounded-[var(--radius-frame)]">
+              <Image src={PHOTOS.design} alt="Design work in progress" fill sizes="280px" className="object-cover" />
+            </div>
+            <div className="relative aspect-square overflow-hidden rounded-[var(--radius-frame)]">
+              <Image src={PHOTOS.web} alt="A website we built, on a desktop screen" fill sizes="280px" className="object-cover" />
+            </div>
+          </div>
+          <div>
+            <h2 className="display-md">Life at Alfa Solution</h2>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+              {PERKS.map(([title, body]) => (
+                <div key={title} className="rounded-[var(--radius-card)] border border-line bg-paper p-5">
+                  <span className="block h-1 w-8 rounded-full bg-accent" aria-hidden="true" />
+                  <h3 className="mt-4 text-lg">{title}</h3>
+                  <p className="mt-1.5 text-[0.95rem] leading-relaxed text-slate">{body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -112,6 +134,9 @@ export default async function CareersPage({ searchParams }: Props) {
           <div>
             <h2 className="display-md">Don’t see your role?</h2>
             <p className="mt-4 text-slate">Send a general application. Tell us what you do best and show us something you’ve built.</p>
+            <div className="relative mt-8 hidden aspect-[4/5] overflow-hidden rounded-[var(--radius-frame)] lg:block">
+              <Image src={PHOTOS.app} alt="" fill sizes="380px" className="object-cover" />
+            </div>
           </div>
           <ApplyForm />
         </div>

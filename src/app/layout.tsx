@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import localFont from "next/font/local";
 import "./globals.css";
+import { INTRO_KEY } from "@/components/site/home/intro-key";
 
 const display = localFont({
   src: "./fonts/BricolageGrotesque.woff2",
@@ -17,9 +18,9 @@ const sans = localFont({
   display: "swap",
 });
 
-
-
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.alfasolution.net").replace(/\/+$/, "");
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.alfasolution.net"
+).replace(/\/+$/, "");
 const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 
 export const metadata: Metadata = {
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Alfa Solution" }],
   creator: "Alfa Solution",
   publisher: "Alfa Solution",
-   icons: {
+  icons: {
     icon: [
       { url: "/favicon.ico", sizes: "48x48" },
       { url: "/icon.png", type: "image/png", sizes: "512x512" },
@@ -44,10 +45,20 @@ export const viewport: Viewport = {
   themeColor: "#191D27",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${display.variable} ${sans.variable}`}>
+    <html
+      lang="en-IN"
+      className={`${display.variable} ${sans.variable}`}
+      suppressHydrationWarning
+    >
       <body className="antialiased">
+        {/* Runs before the page paints: skips the homepage intro for returning visitors and reduced-motion users. */}
+        <Script id="intro-check" strategy="beforeInteractive">
+          {`try{if(sessionStorage.getItem("${INTRO_KEY}")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute("data-nointro","")}catch(e){}`}
+        </Script>
         {gtmId && /^GTM-[A-Z0-9]+$/.test(gtmId) ? (
           <>
             <Script id="gtm" strategy="afterInteractive">

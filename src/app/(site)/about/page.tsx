@@ -8,6 +8,8 @@ import { env } from "@/server/env";
 import { listServices, listTeam } from "@/server/repos/content";
 import { CtaBand, PageIntro } from "@/components/site/blocks";
 import { JsonLd } from "@/components/site/JsonLd";
+import { PHOTOS } from "@/components/site/images";
+import { ServiceTiles } from "@/components/site/home/HomeSections";
 
 const FALLBACK_DESCRIPTION =
   "Alfa Solution is a web design and development agency building fast websites, web apps and mobile apps for businesses across India.";
@@ -34,11 +36,18 @@ export default async function AboutPage() {
     listServices(),
   ]);
   const paragraphs = about.story.split(/\n\s*\n/).filter(Boolean);
-  const images = about.images.filter(Boolean);
+  const own = about.images.filter(Boolean);
+  // Admin photos first, studio photos to fill the mosaic.
+  const images = [...own, ...[PHOTOS.team, PHOTOS.workspace, PHOTOS.design].filter((src) => !own.includes(src))].slice(0, 3);
 
   return (
     <>
-      <PageIntro crumbs={[{ label: "About" }]} title={about.headline} lede={about.intro} />
+      <PageIntro crumbs={[{ label: "About" }]} title={about.headline} lede={about.intro} image={PHOTOS.workspace}>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/work" className="btn btn-dark">See our work</Link>
+          <Link href="/team" className="btn btn-outline">Meet the team</Link>
+        </div>
+      </PageIntro>
 
       {images.length ? (
         <section className="bg-white">
@@ -57,7 +66,12 @@ export default async function AboutPage() {
 
       <section className="bg-white">
         <div className="container-site grid gap-10 py-20 sm:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <h2 className="display-md max-w-md">{about.storyTitle}</h2>
+          <div>
+            <h2 className="display-md max-w-md">{about.storyTitle}</h2>
+            <div className="relative mt-8 hidden aspect-[4/3] overflow-hidden rounded-[var(--radius-frame)] lg:block">
+              <Image src={PHOTOS.design} alt="Brand and interface design in progress" fill sizes="480px" className="object-cover" />
+            </div>
+          </div>
           <div className="space-y-5 text-[1.1rem] leading-relaxed text-slate">
             {paragraphs.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
@@ -67,12 +81,14 @@ export default async function AboutPage() {
       </section>
 
       {home.stats.length ? (
-        <section className="border-y border-line bg-paper">
-          <dl className="container-site grid grid-cols-2 gap-8 py-14 md:grid-cols-4">
+        <section className="relative overflow-hidden bg-ink text-white">
+          <Image src={PHOTOS.hero} alt="" fill sizes="100vw" className="object-cover opacity-30" />
+          <div className="absolute inset-0 bg-[radial-gradient(50%_90%_at_50%_50%,rgb(154_91_40/0.35),transparent_70%)]" aria-hidden="true" />
+          <dl className="container-site relative grid grid-cols-2 gap-8 py-16 md:grid-cols-4">
             {home.stats.map((stat) => (
               <div key={stat.label} className="flex flex-col">
-                <dt className="text-sm text-slate">{stat.label}</dt>
-                <dd className="order-first font-display text-5xl font-semibold tracking-tight">{stat.value}</dd>
+                <dt className="text-sm text-white/60">{stat.label}</dt>
+                <dd className="order-first font-display text-5xl font-semibold tracking-tight text-accent-light">{stat.value}</dd>
               </div>
             ))}
           </dl>
@@ -81,13 +97,18 @@ export default async function AboutPage() {
 
       {about.values.length ? (
         <section className="bg-white">
-          <div className="container-site py-20 sm:py-24">
-            <h2 className="display-md">What guides our work</h2>
-            <div className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2">
+          <div className="container-site grid gap-12 py-20 sm:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-frame)] lg:sticky lg:top-28">
+              <Image src={PHOTOS.team} alt="Our team reviewing designs together" fill sizes="(max-width: 1024px) 100vw, 460px" className="object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" aria-hidden="true" />
+              <h2 className="display-md absolute inset-x-0 bottom-0 p-7 text-white">What guides our work</h2>
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2">
               {about.values.map((value) => (
-                <div key={value.title} className="border-t border-line pt-6">
-                  <h3 className="text-2xl">{value.title}</h3>
-                  <p className="mt-3 max-w-md leading-relaxed text-slate">{value.description}</p>
+                <div key={value.title} className="rounded-[var(--radius-card)] border border-line bg-paper p-6">
+                  <span className="block h-1 w-10 rounded-full bg-accent" aria-hidden="true" />
+                  <h3 className="mt-5 text-xl">{value.title}</h3>
+                  <p className="mt-2.5 leading-relaxed text-slate">{value.description}</p>
                 </div>
               ))}
             </div>
@@ -96,40 +117,34 @@ export default async function AboutPage() {
       ) : null}
 
       {/* Internal links to every service page — helps those pages rank */}
-      {services.length ? (
-        <section className="bg-paper">
-          <div className="container-site py-20 sm:py-24">
-            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <div className="max-w-2xl">
-                <h2 className="display-md">What we do for businesses across India</h2>
-                <p className="mt-4 text-slate">From a first website to a full product — planned, designed, built and supported by one team.</p>
-              </div>
-              <Link href="/work" className="btn btn-outline">See our work</Link>
-            </div>
-            <ul className="mt-10 grid border-t border-line sm:grid-cols-2 lg:grid-cols-3">
-              {services.map((service) => (
-                <li key={service.id} className="border-b border-line">
-                  <Link href={`/services/${service.slug}`} className="group block py-6 pr-6">
-                    <h3 className="text-xl transition-colors group-hover:text-accent">{service.title}</h3>
-                    <p className="mt-2 text-[0.95rem] leading-relaxed text-slate">{service.short_description}</p>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      ) : null}
+      <ServiceTiles services={services} title="What we do for businesses across India" />
 
       {team.length ? (
         <section className="bg-white">
-          <div className="container-site flex flex-col items-start justify-between gap-6 py-16 sm:flex-row sm:items-center">
-            <div>
-              <h2 className="display-md">The people behind the work</h2>
-              <p className="mt-3 text-slate">{team.length} designers, engineers and strategists.</p>
+          <div className="container-site py-16 sm:py-20">
+            <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+              <div>
+                <h2 className="display-md">The people behind the work</h2>
+                <p className="mt-3 text-slate">{team.length} designers, engineers and strategists.</p>
+              </div>
+              <Link href="/team" className="btn btn-outline">
+                Meet the team
+              </Link>
             </div>
-            <Link href="/team" className="btn btn-outline">
-              Meet the team
-            </Link>
+            <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+              {team.slice(0, 4).map((member) => (
+                <li key={member.id} className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-card)] bg-paper">
+                  {member.photo ? (
+                    <Image src={member.photo} alt={`${member.name}, ${member.role}`} fill sizes="(max-width: 640px) 50vw, 25vw" className="object-cover" unoptimized={!canOptimizeImage(member.photo)} />
+                  ) : null}
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" aria-hidden="true" />
+                  <div className="absolute inset-x-0 bottom-0 p-4 text-white">
+                    <p className="font-display font-semibold">{member.name}</p>
+                    <p className="text-sm text-white/70">{member.role}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       ) : null}

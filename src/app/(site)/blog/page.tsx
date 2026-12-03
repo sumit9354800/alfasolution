@@ -6,6 +6,7 @@ import { buildMetadata } from "@/server/seo";
 import { env } from "@/server/env";
 import { listCategories, listPublicPosts, listTags, type BlogPost } from "@/server/repos/blog";
 import { EmptyState, PageIntro, Pagination } from "@/components/site/blocks";
+import { PHOTOS, STUDIO_FALLBACKS } from "@/components/site/images";
 import { JsonLd } from "@/components/site/JsonLd";
 import { formatDate, canOptimizeImage } from "@/lib/format";
 
@@ -32,24 +33,24 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   return filtered ? { ...meta, robots: { index: false, follow: true } } : meta;
 }
 
+/** The post's cover, or a studio photo so every card has a picture. */
+const postImage = (post: BlogPost) => post.cover_image || STUDIO_FALLBACKS[post.id % STUDIO_FALLBACKS.length];
+
 function PostCard({ post, large = false }: { post: BlogPost; large?: boolean }) {
   return (
     <article className={`group relative flex flex-col ${large ? "lg:grid lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-12" : ""}`}>
-      <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] bg-ink">
-        {post.cover_image ? (
-          <Image
-            src={post.cover_image}
-            alt={post.title}
-            fill
-            sizes={large ? "(max-width: 1024px) 100vw, 640px" : "(max-width: 768px) 100vw, 400px"}
-            className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-            unoptimized={!canOptimizeImage(post.cover_image)}
-          />
-        ) : (
-          <div className="flex h-full items-end p-6">
-            <span className="font-display text-2xl leading-tight text-white/90">{post.category_name ?? "Insights"}</span>
-          </div>
-        )}
+      <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-frame)] bg-ink">
+        <Image
+          src={postImage(post)}
+          alt={post.cover_image ? post.title : ""}
+          fill
+          sizes={large ? "(max-width: 1024px) 100vw, 640px" : "(max-width: 768px) 100vw, 400px"}
+          className="object-cover transition-transform duration-700 group-hover:scale-105"
+          unoptimized={!canOptimizeImage(postImage(post))}
+        />
+        {post.category_name ? (
+          <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-xs font-medium text-ink">{post.category_name}</span>
+        ) : null}
       </div>
       <div className={large ? "mt-6 lg:mt-0" : "mt-5"}>
         <p className="text-sm text-slate">
@@ -92,6 +93,9 @@ export default async function BlogPage({ searchParams }: Props) {
       <PageIntro
         crumbs={[{ label: "Insights" }]}
         title="Website, app & SEO guides for Indian businesses"
+        image={PHOTOS.design}
+        media={PHOTOS.design}
+        mediaAlt="Design work in progress on a desktop screen"
         lede="Practical notes on planning, designing, building and growing websites and digital products — with real costs and timelines for India."
       >
         <form action="/blog" method="get" role="search" className="flex max-w-lg gap-2">

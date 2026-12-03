@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/server/seo";
 import { canEmbed, listPortfolio } from "@/server/repos/content";
 import { EmptyState, PageIntro } from "@/components/site/blocks";
+import { PHOTOS } from "@/components/site/images";
 import { LiveBrowser } from "@/components/site/LiveBrowser";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -26,6 +27,7 @@ export default async function LivePreviewPage({ searchParams }: Props) {
       <PageIntro
         crumbs={[{ label: "Work", href: "/work" }, { label: "Live previews" }]}
         title="Live previews"
+        image={PHOTOS.web}
         lede="Switch between projects and devices. Everything inside the frame is the real website — scroll, click and use it."
       />
       <section className="bg-paper">

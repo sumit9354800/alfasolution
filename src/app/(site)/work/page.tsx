@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/server/seo";
 import { listPortfolio, listServices } from "@/server/repos/content";
 import { CtaBand, EmptyState, PageIntro } from "@/components/site/blocks";
+import { PHOTOS, projectImage } from "@/components/site/images";
 import { ProjectCard } from "@/components/site/ProjectCard";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -38,6 +39,9 @@ export default async function WorkPage({ searchParams }: Props) {
       <PageIntro
         crumbs={[{ label: "Work" }]}
         title="Work you can click through, not just look at."
+        image={PHOTOS.web}
+        media={projects[0] ? projectImage(projects[0], 0) : PHOTOS.web}
+        mediaAlt={projects[0] ? `${projects[0].title} website` : "A website we designed"}
         lede="Every project with a live site opens in an interactive preview — try the real website on desktop or mobile before you talk to us."
       >
         <Link href="/work/live" className="btn btn-dark">

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/server/seo";
@@ -7,6 +8,7 @@ import { getPackageBySlug, listServices } from "@/server/repos/content";
 import { PageIntro } from "@/components/site/blocks";
 import { JsonLd } from "@/components/site/JsonLd";
 import { ContactForm } from "@/components/site/ContactForm";
+import { PHOTOS } from "@/components/site/images";
 
 const SEO_DESCRIPTION =
   "Contact Alfa Solution for website, ecommerce, web app and mobile app development anywhere in India. We reply within one working day with next steps and an estimate.";
@@ -41,6 +43,9 @@ export default async function ContactPage({
       <PageIntro
         crumbs={[{ label: "Contact" }]}
         title="Talk to our website & app development team"
+        image={PHOTOS.team}
+        media={PHOTOS.workspace}
+        mediaAlt="Our team at work in the studio"
         lede="Tell us what you’re building — a few lines is enough. We work with businesses across India and reply within one working day with questions, a rough estimate and the next step."
       />
       <section className="bg-white">
@@ -51,6 +56,11 @@ export default async function ContactPage({
             source={pkg ? "pricing" : "contact"}
           />
           <aside className="space-y-8 lg:border-l lg:border-line lg:pl-10">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-frame)]">
+              <Image src={PHOTOS.team} alt="The team you will work with" fill sizes="(max-width: 1024px) 100vw, 380px" className="object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" aria-hidden="true" />
+              <p className="absolute inset-x-0 bottom-0 p-5 font-display text-lg font-semibold text-white">We reply within one working day.</p>
+            </div>
             <div>
               <h2 className="text-sm font-semibold text-slate">Email</h2>
               <a

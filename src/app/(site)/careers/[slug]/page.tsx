@@ -7,6 +7,7 @@ import { PageIntro } from "@/components/site/blocks";
 import { JsonLd } from "@/components/site/JsonLd";
 import { ApplyForm } from "@/components/site/ApplyForm";
 import { formatDate } from "@/lib/format";
+import { PHOTOS } from "@/components/site/images";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -35,7 +36,7 @@ export default async function JobPage({ params }: Props) {
 
   return (
     <>
-      <PageIntro crumbs={[{ label: "Careers", href: "/careers" }, { label: job.title }]} title={job.title} lede={job.summary}>
+      <PageIntro crumbs={[{ label: "Careers", href: "/careers" }, { label: job.title }]} title={job.title} lede={job.summary} image={PHOTOS.workspace} media={PHOTOS.team} mediaAlt="Our team at work">
         {open ? <a href="#apply" className="btn btn-primary">Apply for this role</a> : <p className="font-semibold text-danger">This role is closed to new applications.</p>}
       </PageIntro>
 

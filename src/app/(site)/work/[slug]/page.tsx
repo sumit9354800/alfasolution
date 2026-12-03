@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { projectImage } from "@/components/site/images";
 import { buildMetadata } from "@/server/seo";
 import { env } from "@/server/env";
 import { canEmbed, getProjectBySlug, listPortfolio, listServices } from "@/server/repos/content";
@@ -34,6 +35,7 @@ export default async function CaseStudyPage({ params }: Props) {
   const projectServices = project.service_ids
     .map((id) => services.find((s) => s.id === id))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
+  const heroImage = projectImage(project, 0);
   const position = all.findIndex((p) => p.id === project.id);
   const next = all.length > 1 ? all[(position + 1) % all.length] : null;
 
@@ -62,14 +64,16 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <>
-      <section className="border-b border-line bg-white">
-        <div className="container-site pb-12 pt-12 sm:pt-16">
-          <Breadcrumbs items={[{ label: "Work", href: "/work" }, { label: project.title }]} />
+      <section className="page-hero relative overflow-hidden bg-ink text-white">
+        <Image src={heroImage} alt="" fill priority sizes="100vw" className="object-cover object-top opacity-25 blur-[2px]" unoptimized={!canOptimizeImage(heroImage)} />
+        <div className="absolute inset-0 bg-[radial-gradient(50%_80%_at_85%_30%,rgb(154_91_40/0.4),transparent_70%),linear-gradient(90deg,var(--color-ink)_30%,rgb(25_29_39/0.75))]" aria-hidden="true" />
+        <div className="container-site relative pb-14 pt-10 sm:pt-14">
+          <Breadcrumbs items={[{ label: "Work", href: "/work" }, { label: project.title }]} dark />
           <div className="mt-6 grid gap-8 lg:grid-cols-[1.4fr_0.6fr] lg:items-end">
             <div>
-              <p className="text-slate">{project.category}</p>
-              <h1 className="display-lg mt-2">{project.title}</h1>
-              <p className="lede mt-5">{project.summary}</p>
+              <p className="text-accent-light">{project.category}</p>
+              <h1 className="display-lg mt-2 text-white">{project.title}</h1>
+              <p className="lede mt-5 !text-white/70">{project.summary}</p>
             </div>
             {project.live_url ? (
               <div className="flex flex-wrap gap-3 lg:justify-end">
@@ -152,14 +156,31 @@ export default async function CaseStudyPage({ params }: Props) {
       </section>
 
       {next ? (
-        <section className="border-t border-line bg-paper">
-          <Link href={`/work/${next.slug}`} className="container-site group flex flex-col gap-2 py-14 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-sm text-slate">Next project</p>
-              <p className="display-md mt-2 transition-colors group-hover:text-accent">{next.title}</p>
-            </div>
-            <span className="text-slate">{next.category}</span>
-          </Link>
+        <section className="bg-paper">
+          <div className="container-site py-14 sm:py-16">
+            <Link href={`/work/${next.slug}`} className="group relative block overflow-hidden rounded-[var(--radius-frame)] bg-ink">
+              <div className="relative aspect-[16/9] sm:aspect-[21/8]">
+                <Image
+                  src={projectImage(next, position + 1)}
+                  alt=""
+                  fill
+                  sizes="(max-width: 1280px) 100vw, 1200px"
+                  className="object-cover object-top opacity-70 transition-transform duration-700 group-hover:scale-105"
+                  unoptimized={!canOptimizeImage(projectImage(next, position + 1))}
+                />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" aria-hidden="true" />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white sm:p-10">
+                <div>
+                  <p className="text-sm text-white/70">Next project, {next.category}</p>
+                  <p className="display-md mt-2 text-white">{next.title}</p>
+                </div>
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-ink transition-transform group-hover:rotate-45">
+                  <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
+                </span>
+              </div>
+            </Link>
+          </div>
         </section>
       ) : null}
 

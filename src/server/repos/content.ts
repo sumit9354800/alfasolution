@@ -57,7 +57,6 @@ export async function getServiceById(id: number) {
 // ---------------------------------------------------------------------------
 
 export type PortfolioProject = {
-  service_ids: any;
   id: number;
   slug: string;
   title: string;
@@ -65,6 +64,8 @@ export type PortfolioProject = {
   category: string;
   project_type: "client" | "independent";
   service_id: number | null;
+  /** Every service this project belongs to (first = main service). */
+  service_ids: number[];
   service_title?: string | null;
   service_slug?: string | null;
   year: number | null;
@@ -94,6 +95,9 @@ function mapProject(row: Record<string, unknown>): PortfolioProject {
     ...(row as unknown as PortfolioProject),
     technologies: parseJson(row.technologies, []),
     features: parseJson(row.features, []),
+    service_ids: parseJson<unknown[]>(row.service_ids, row.service_id ? [row.service_id] : [])
+      .map(Number)
+      .filter((id) => Number.isInteger(id) && id > 0),
   };
 }
 

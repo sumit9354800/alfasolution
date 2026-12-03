@@ -6,6 +6,7 @@ import { sanitizeRichText } from "@/server/security/sanitize";
 import { PageIntro } from "@/components/site/blocks";
 import { JsonLd } from "@/components/site/JsonLd";
 import { formatDate } from "@/lib/format";
+import { PHOTOS } from "@/components/site/images";
 
 const DESCRIPTION =
   "How Alfa Solution collects, uses, stores and protects personal information shared through our website, enquiry forms, job applications and online payments.";
@@ -19,6 +20,7 @@ export default async function PrivacyPolicyPage() {
   return (
     <>
       <PageIntro
+        image={PHOTOS.workspace}
         crumbs={[{ label: "Privacy policy" }]}
         title="Privacy policy"
         lede={legal.updatedAt ? `Last updated ${formatDate(legal.updatedAt, "long")}` : undefined}

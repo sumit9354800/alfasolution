@@ -4,7 +4,8 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/server/seo";
 import { env } from "@/server/env";
 import { listTeam } from "@/server/repos/content";
-import { CtaBand, EmptyState, PageIntro } from "@/components/site/blocks";
+import { CtaBand, EmptyState, PageIntro, PhotoBand } from "@/components/site/blocks";
+import { PHOTOS } from "@/components/site/images";
 import { JsonLd } from "@/components/site/JsonLd";
 import { initials, canOptimizeImage } from "@/lib/format";
 
@@ -29,6 +30,9 @@ export default async function TeamPage() {
       <PageIntro
         crumbs={[{ label: "About", href: "/about" }, { label: "Team" }]}
         title="Meet our web design & development team"
+        image={PHOTOS.team}
+        media={PHOTOS.team}
+        mediaAlt="The Alfa Solution team at work"
         lede="The people who plan, design and build your project. You work directly with the people doing the work — no account-manager relay."
       >
         <div className="flex flex-wrap gap-3">
@@ -42,14 +46,14 @@ export default async function TeamPage() {
             <ul className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
               {team.map((member) => (
                 <li key={member.id}>
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-card)] bg-paper">
+                  <div className="group relative aspect-[4/5] overflow-hidden rounded-[var(--radius-frame)] bg-paper">
                     {member.photo ? (
                       <Image
                         src={member.photo}
                         alt={`${member.name}, ${member.role} at Alfa Solution`}
                         fill
                         sizes="(max-width: 640px) 100vw, 33vw"
-                        className="object-cover"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
                         unoptimized={!canOptimizeImage(member.photo)}
                       />
                     ) : (
@@ -83,6 +87,14 @@ export default async function TeamPage() {
           )}
         </div>
       </section>
+      <PhotoBand
+        images={[
+          { src: PHOTOS.workspace, alt: "Our development workspace" },
+          { src: PHOTOS.design, alt: "Design work in progress" },
+          { src: PHOTOS.web, alt: "A website we designed, on a desktop screen" },
+        ]}
+        caption="Where the work happens: planning together, designing on real screens and shipping every week."
+      />
       <CtaBand title="Want to work with us?" body="We’re always glad to meet people who care about craft." label="See open roles" href="/careers" />
 
       {team.length ? (

@@ -6,6 +6,7 @@ import { env } from "@/server/env";
 import { listServices } from "@/server/repos/content";
 import { CtaBand, EmptyState, PageIntro } from "@/components/site/blocks";
 import { JsonLd } from "@/components/site/JsonLd";
+import { PHOTOS, serviceImage } from "@/components/site/images";
 import { formatMoney, canOptimizeImage } from "@/lib/format";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -30,41 +31,55 @@ export default async function ServicesPage() {
   return (
     <>
       <PageIntro
+        image={PHOTOS.workspace}
+        media={PHOTOS.app}
+        mediaAlt="Mobile app and dashboard designs"
         crumbs={[{ label: "Services" }]}
         title="Website, app & software development services in India"
         lede="Everything a business needs to run online — designed and built properly. Pick one service or bring us the whole product: every engagement starts with a fixed scope, a clear timeline and one team accountable for the result."
       />
       <section className="bg-white">
-        <div className="container-site py-16 sm:py-20">
+        <div className="container-site py-16 sm:py-24">
           {services.length ? (
-            <ul className="divide-y divide-line border-y border-line">
-              {services.map((service) => (
-                <li key={service.id}>
-                  <Link href={`/services/${service.slug}`} className="group grid gap-6 py-10 md:grid-cols-[1fr_1.3fr_auto] md:items-start md:gap-10">
-                    <div>
-                      <h2 className="text-3xl transition-colors group-hover:text-accent">{service.title}</h2>
-                      {service.starting_price ? <p className="mt-2 text-sm text-slate">From {formatMoney(service.starting_price)}</p> : null}
-                    </div>
-                    <div>
-                      <p className="text-[1.05rem] leading-relaxed text-slate">{service.short_description}</p>
-                      {service.features.length ? (
-                        <ul className="mt-5 flex flex-wrap gap-2">
-                          {service.features.slice(0, 5).map((feature) => (
-                            <li key={feature} className="chip">
-                              {feature}
-                            </li>
-                          ))}
-                        </ul>
-                      ) : null}
-                    </div>
-                    {service.image ? (
-                      <div className="relative hidden aspect-[4/3] w-44 overflow-hidden rounded-[var(--radius-card)] lg:block">
-                        <Image src={service.image} alt={service.title} fill sizes="176px" className="object-cover" unoptimized={!canOptimizeImage(service.image)} />
-                      </div>
-                    ) : (
-                      <span className="hidden w-44 lg:block" />
-                    )}
+            <ul className="space-y-16 sm:space-y-24">
+              {services.map((service, index) => (
+                <li key={service.id} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className={`group relative block aspect-[16/10] overflow-hidden rounded-[var(--radius-frame)] ${index % 2 ? "lg:order-2" : ""}`}
+                    tabIndex={-1}
+                    aria-hidden="true"
+                  >
+                    <Image
+                      src={serviceImage(service, index)}
+                      alt=""
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 600px"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      unoptimized={!canOptimizeImage(serviceImage(service, index))}
+                    />
                   </Link>
+                  <div>
+                    <h2 className="display-md">
+                      <Link href={`/services/${service.slug}`} className="hover:text-accent">
+                        {service.title}
+                      </Link>
+                    </h2>
+                    {service.starting_price ? <p className="mt-3 text-sm font-semibold text-accent">Projects from {formatMoney(service.starting_price)}</p> : null}
+                    <p className="mt-4 text-[1.05rem] leading-relaxed text-slate">{service.short_description}</p>
+                    {service.features.length ? (
+                      <ul className="mt-6 flex flex-wrap gap-2">
+                        {service.features.slice(0, 6).map((feature) => (
+                          <li key={feature} className="chip">
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                    <Link href={`/services/${service.slug}`} className="btn btn-dark mt-8">
+                      Explore {service.title.toLowerCase()}
+                    </Link>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -75,19 +90,24 @@ export default async function ServicesPage() {
       </section>
 
       <section className="bg-paper">
-        <div className="container-site py-16 sm:py-20">
-          <h2 className="display-md max-w-2xl">Working with clients across India</h2>
-          <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
-            {HOW_WE_WORK.map(([title, body]) => (
-              <div key={title} className="border-t border-line pt-5">
-                <h3 className="text-lg">{title}</h3>
-                <p className="mt-2 text-[0.95rem] leading-relaxed text-slate">{body}</p>
-              </div>
-            ))}
+        <div className="container-site grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-frame)]">
+            <Image src={PHOTOS.team} alt="Our team planning a client project" fill sizes="(max-width: 1024px) 100vw, 520px" className="object-cover" />
           </div>
-          <p className="mt-10 text-slate">
-            See <Link href="/pricing" className="link">packages and prices</Link>, or browse <Link href="/work" className="link">projects we’ve delivered</Link>.
-          </p>
+          <div>
+            <h2 className="display-md max-w-2xl">Working with clients across India</h2>
+            <div className="mt-8 space-y-6">
+              {HOW_WE_WORK.map(([title, body]) => (
+                <div key={title} className="border-l-2 border-accent pl-5">
+                  <h3 className="text-lg">{title}</h3>
+                  <p className="mt-1.5 text-[0.95rem] leading-relaxed text-slate">{body}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-8 text-slate">
+              See <Link href="/pricing" className="link">packages and prices</Link>, or browse <Link href="/work" className="link">projects we’ve delivered</Link>.
+            </p>
+          </div>
         </div>
       </section>
 

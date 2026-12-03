@@ -1,29 +1,75 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
 import { JsonLd } from "./JsonLd";
 import { env } from "@/server/env";
+import { canOptimizeImage } from "@/lib/format";
 
+/**
+ * Page header used across the site: a dark band with a background photo,
+ * breadcrumbs, title and lede, and an optional photo card on the right.
+ * Buttons and chips passed as children are restyled for the dark background in globals.css (.page-hero).
+ */
 export function PageIntro({
   title,
   lede,
   children,
   crumbs,
-  dark = false,
+  image = "/hero-bg/home-hero.png",
+  media,
+  mediaAlt = "",
 }: {
   title: ReactNode;
   lede?: ReactNode;
   children?: ReactNode;
   crumbs?: { label: string; href?: string }[];
+  /** Kept for compatibility; the header is always dark now. */
   dark?: boolean;
+  /** Background photo (dimmed). */
+  image?: string;
+  /** Optional photo shown as a card beside the text on large screens. */
+  media?: string | null;
+  mediaAlt?: string;
 }) {
   return (
-    <section className={dark ? "bg-ink text-white" : "border-b border-line bg-white"}>
-      <div className="container-site pb-14 pt-12 sm:pb-20 sm:pt-16">
-        {crumbs ? <Breadcrumbs items={crumbs} dark={dark} /> : null}
-        <h1 className="display-lg mt-6 max-w-4xl">{title}</h1>
-        {lede ? <p className={`lede mt-5 ${dark ? "!text-white/65" : ""}`}>{lede}</p> : null}
-        {children ? <div className="mt-8">{children}</div> : null}
+    <section className="page-hero relative overflow-hidden bg-ink text-white">
+      <Image src={image} alt="" fill priority sizes="100vw" unoptimized={!canOptimizeImage(image)} className="object-cover opacity-30" />
+      <div
+        className="absolute inset-0 bg-[radial-gradient(50%_80%_at_85%_30%,rgb(154_91_40/0.4),transparent_70%),linear-gradient(90deg,var(--color-ink)_30%,rgb(25_29_39/0.7)_70%,rgb(25_29_39/0.45))]"
+        aria-hidden="true"
+      />
+      <div className={`container-site relative grid items-center gap-10 pb-14 pt-10 sm:pb-20 sm:pt-14 ${media ? "lg:grid-cols-[1.25fr_0.75fr]" : ""}`}>
+        <div className="hero-rise">
+          {crumbs ? <Breadcrumbs items={crumbs} dark /> : null}
+          <h1 className="display-lg mt-6 max-w-4xl text-white">{title}</h1>
+          {lede ? <p className="lede mt-5 max-w-2xl !text-white/70">{lede}</p> : null}
+          {children ? <div className="mt-8">{children}</div> : null}
+        </div>
+        {media ? (
+          <div className="hero-frame relative hidden aspect-[4/3] overflow-hidden rounded-[var(--radius-frame)] shadow-2xl ring-1 ring-white/15 lg:block">
+            <Image src={media} alt={mediaAlt} fill priority sizes="420px" unoptimized={!canOptimizeImage(media)} className="object-cover object-top" />
+          </div>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
+/** Wide photo band with a short caption — breaks up long text pages. */
+export function PhotoBand({ images, caption }: { images: { src: string; alt: string }[]; caption?: ReactNode }) {
+  if (!images.length) return null;
+  return (
+    <section className="bg-white">
+      <div className="container-site py-12 sm:py-16">
+        <div className={`grid gap-4 ${images.length >= 3 ? "sm:grid-cols-[1.4fr_1fr_1fr]" : images.length === 2 ? "sm:grid-cols-2" : ""}`}>
+          {images.slice(0, 3).map((img, i) => (
+            <div key={img.src + i} className={`relative overflow-hidden rounded-[var(--radius-frame)] ${i === 0 ? "aspect-[16/10]" : "aspect-[4/5] sm:aspect-auto"} ${i > 0 ? "hidden sm:block" : ""}`}>
+              <Image src={img.src} alt={img.alt} fill sizes="(max-width: 640px) 100vw, 40vw" unoptimized={!canOptimizeImage(img.src)} className="object-cover" />
+            </div>
+          ))}
+        </div>
+        {caption ? <p className="mt-5 max-w-2xl text-slate">{caption}</p> : null}
       </div>
     </section>
   );

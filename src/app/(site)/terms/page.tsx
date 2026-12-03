@@ -6,6 +6,7 @@ import { sanitizeRichText } from "@/server/security/sanitize";
 import { PageIntro } from "@/components/site/blocks";
 import { JsonLd } from "@/components/site/JsonLd";
 import { formatDate } from "@/lib/format";
+import { PHOTOS } from "@/components/site/images";
 
 const DESCRIPTION =
   "Terms for using the Alfa Solution website and our website, app and software development services, including payments, project scope and ownership.";
@@ -19,6 +20,7 @@ export default async function TermsPage() {
   return (
     <>
       <PageIntro
+        image={PHOTOS.design}
         crumbs={[{ label: "Terms & conditions" }]}
         title="Terms & conditions"
         lede={legal.updatedAt ? `Last updated ${formatDate(legal.updatedAt, "long")}` : undefined}

@@ -222,3 +222,66 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ---------------------------------------------------------------------------
+   Homepage: intro loader
+   --------------------------------------------------------------------------- */
+.intro-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(60% 55% at 50% 45%, #2a2219 0%, var(--color-ink) 70%);
+  color: #fff;
+  transition: clip-path 700ms var(--ease-out-soft), opacity 700ms var(--ease-out-soft);
+  clip-path: inset(0 0 0 0);
+  /* Fail-safe: never block the page for long, even if JavaScript fails. */
+  animation: intro-failsafe 0s 5s forwards;
+}
+[data-nointro] #intro-loader { display: none; }
+.intro-loader.intro-leave { clip-path: inset(0 0 100% 0); }
+.intro-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(60% 60% at 50% 50%, #000 30%, transparent 75%);
+}
+.intro-mark { animation: intro-mark 1.6s var(--ease-out-soft) both; }
+@keyframes intro-mark {
+  0% { opacity: 0; transform: scale(0.7) rotate(-8deg); filter: blur(6px); }
+  60% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes intro-failsafe { to { visibility: hidden; pointer-events: none; } }
+
+/* ---------------------------------------------------------------------------
+   Homepage: scrolling project strip, floating hero cards
+   --------------------------------------------------------------------------- */
+.marquee { display: flex; width: max-content; animation: marquee 45s linear infinite; }
+.marquee-wrap:hover .marquee { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.float-slow { animation: float 7s ease-in-out infinite; }
+.float-slow-2 { animation: float 8s 1.2s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee, .float-slow, .float-slow-2, .intro-mark { animation: none; }
+}
+
+/* Buttons and chips placed inside the dark page header */
+.page-hero .btn-dark { background: var(--color-accent); color: #fff; }
+.page-hero .btn-dark:hover:not(:disabled) { background: var(--color-accent-deep); }
+.page-hero .btn-outline { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.28); }
+.page-hero .btn-outline:hover:not(:disabled) { border-color: #fff; }
+.page-hero .chip { background: rgb(255 255 255 / 0.08); color: rgb(255 255 255 / 0.85); border-color: rgb(255 255 255 / 0.18); }
+.page-hero .chip:hover { color: #fff; }
+.page-hero .text-slate { color: rgb(255 255 255 / 0.65); }

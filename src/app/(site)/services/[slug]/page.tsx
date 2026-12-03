@@ -6,10 +6,12 @@ import { buildMetadata } from "@/server/seo";
 import { getServiceBySlug, listPortfolio, listServices } from "@/server/repos/content";
 import { env } from "@/server/env";
 import { PageIntro } from "@/components/site/blocks";
+import { PHOTOS, serviceImage } from "@/components/site/images";
+import { ProcessBand, ServiceTiles } from "@/components/site/home/HomeSections";
 import { JsonLd } from "@/components/site/JsonLd";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { ContactForm } from "@/components/site/ContactForm";
-import { formatMoney, canOptimizeImage } from "@/lib/format";
+import { formatMoney } from "@/lib/format";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -36,7 +38,14 @@ export default async function ServiceDetailPage({ params }: Props) {
 
   return (
     <>
-      <PageIntro crumbs={[{ label: "Services", href: "/services" }, { label: service.title }]} title={service.title} lede={service.short_description}>
+      <PageIntro
+        crumbs={[{ label: "Services", href: "/services" }, { label: service.title }]}
+        title={service.title}
+        lede={service.short_description}
+        image={serviceImage(service)}
+        media={serviceImage(service)}
+        mediaAlt={service.title}
+      >
         <div className="flex flex-wrap items-center gap-3">
           <a href="#enquire" className="btn btn-primary">
             Discuss your project
@@ -67,11 +76,9 @@ export default async function ServiceDetailPage({ params }: Props) {
             ) : null}
           </div>
           <aside className="space-y-8">
-            {service.image ? (
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)]">
-                <Image src={service.image} alt="" fill sizes="(max-width: 1024px) 100vw, 35vw" className="object-cover" unoptimized={!canOptimizeImage(service.image)} />
-              </div>
-            ) : null}
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)]">
+              <Image src={PHOTOS.team} alt="Our team planning a project" fill sizes="(max-width: 1024px) 100vw, 35vw" className="object-cover" />
+            </div>
             {service.deliverables.length ? (
               <div className="rounded-[var(--radius-card)] border border-line bg-paper p-6">
                 <h2 className="text-lg">You receive</h2>
@@ -98,22 +105,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {service.process_steps.length ? (
-        <section className="bg-ink text-white">
-          <div className="container-site py-16 sm:py-20">
-            <h2 className="display-md">How we deliver it</h2>
-            <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {service.process_steps.map((step, index) => (
-                <li key={step.title} className="border-t border-white/15 pt-5">
-                  <span className="font-display text-sm text-accent-light">Step {index + 1}</span>
-                  <h3 className="mt-2 text-xl">{step.title}</h3>
-                  <p className="mt-2 text-[0.95rem] text-white/60">{step.description}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      ) : null}
+      <ProcessBand steps={service.process_steps} kicker="Our process" title="How we deliver it" lede={`Every ${service.title.toLowerCase()} project follows the same clear steps.`} />
 
       {related.length ? (
         <section className="bg-paper">
@@ -128,25 +120,16 @@ export default async function ServiceDetailPage({ params }: Props) {
         </section>
       ) : null}
 
+      <ServiceTiles services={others} />
+
       <section id="enquire" className="scroll-mt-24 bg-white">
         <div className="container-site grid gap-12 py-16 sm:py-20 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
+            <div className="relative mb-8 aspect-[16/10] overflow-hidden rounded-[var(--radius-frame)]">
+              <Image src={PHOTOS.workspace} alt="Developer working on a client website" fill sizes="(max-width: 1024px) 100vw, 420px" className="object-cover" />
+            </div>
             <h2 className="display-md">Tell us about your project</h2>
             <p className="mt-4 text-slate">We reply within one working day with questions, a rough estimate and next steps.</p>
-            {others.length ? (
-              <div className="mt-10">
-                <h3 className="text-sm font-semibold text-slate">Other services</h3>
-                <ul className="mt-3 space-y-2">
-                  {others.map((item) => (
-                    <li key={item.id}>
-                      <Link href={`/services/${item.slug}`} className="link">
-                        {item.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
           </div>
           <ContactForm services={services.map((s) => s.title)} defaultService={service.title} source={`service:${service.slug}`} />
         </div>

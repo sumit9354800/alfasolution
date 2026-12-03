@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
@@ -13,6 +14,7 @@ import {
 import { FaqList, PageIntro } from "@/components/site/blocks";
 import { JsonLd } from "@/components/site/JsonLd";
 import { formatMoney } from "@/lib/format";
+import { PHOTOS } from "@/components/site/images";
 
 export async function generateMetadata(): Promise<Metadata> {
   const packages = await listPackages();
@@ -164,6 +166,8 @@ function PackageCard({
   );
 }
 
+const CATEGORY_IMAGES = { website: PHOTOS.web, application: PHOTOS.workspace, other: PHOTOS.app } as const;
+
 export default async function PricingPage() {
   const [packages, billing, faqs] = await Promise.all([
     listPackages(),
@@ -180,6 +184,9 @@ export default async function PricingPage() {
       <PageIntro
         crumbs={[{ label: "Pricing" }]}
         title="Website & app development packages and prices in India"
+        image={PHOTOS.web}
+        media={PHOTOS.app}
+        mediaAlt="Website and mobile app designs"
         lede={`Clear packages with a fixed scope. Choose one and pay online, or ask for a quote tailored to your project. Every payment gets an instant ${taxLabel} invoice.`}
       >
         {categories.length > 1 ? (
@@ -200,12 +207,19 @@ export default async function PricingPage() {
           className={`scroll-mt-24 ${index % 2 ? "bg-white" : "bg-paper"}`}
         >
           <div className="container-site py-16 sm:py-20">
-            <h2 className="display-md">{CATEGORY_LABELS[category].title}</h2>
-            {CATEGORY_LABELS[category].lede ? (
-              <p className="mt-3 max-w-2xl text-slate">
-                {CATEGORY_LABELS[category].lede}
-              </p>
-            ) : null}
+            <div className="grid items-center gap-8 md:grid-cols-[1fr_auto]">
+              <div>
+                <h2 className="display-md">{CATEGORY_LABELS[category].title}</h2>
+                {CATEGORY_LABELS[category].lede ? (
+                  <p className="mt-3 max-w-2xl text-slate">
+                    {CATEGORY_LABELS[category].lede}
+                  </p>
+                ) : null}
+              </div>
+              <div className="relative hidden aspect-[16/9] w-72 overflow-hidden rounded-[var(--radius-frame)] md:block">
+                <Image src={CATEGORY_IMAGES[category]} alt="" fill sizes="288px" className="object-cover" />
+              </div>
+            </div>
             <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {packages
                 .filter((p) => p.category === category)
@@ -220,6 +234,9 @@ export default async function PricingPage() {
       {/* Real content for “website development cost in India” searches */}
       <section className="border-t border-line bg-white">
         <div className="container-site py-16 sm:py-20">
+          <div className="relative mb-12 aspect-[21/8] overflow-hidden rounded-[var(--radius-frame)]">
+            <Image src={PHOTOS.team} alt="Our team estimating a client project" fill sizes="(max-width: 1280px) 100vw, 1200px" className="object-cover" />
+          </div>
           <div className="max-w-2xl">
             <h2 className="display-md">
               What affects the cost of a website in India?
