@@ -7,7 +7,7 @@ export const PHOTOS = {
   app: "/service/app.png",
   design: "/about/about-design.jpeg",
   workspace: "/about/about-workspace.jpeg",
-  team: "/about/about-team.jpeg",
+  team: "/home/faq.png",
 };
 export const PROJECT_FALLBACKS = ["/project/project-01.avif", "/project/project-02.avif", "/project/project-03.avif", "/project/techcool.avif"];
 export const STUDIO_FALLBACKS = [PHOTOS.web, PHOTOS.app, PHOTOS.design, PHOTOS.workspace, PHOTOS.team];
