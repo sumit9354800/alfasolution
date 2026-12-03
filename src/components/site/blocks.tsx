@@ -48,7 +48,7 @@ export function PageIntro({
         </div>
         {media ? (
           <div className="hero-frame relative hidden aspect-[4/3] overflow-hidden rounded-[var(--radius-frame)] shadow-2xl ring-1 ring-white/15 lg:block">
-            <Image src={media} alt={mediaAlt} fill priority sizes="420px" unoptimized={!canOptimizeImage(media)} className="object-cover object-top" />
+            <Image src={'/work/hero-card.png'} alt={mediaAlt} fill priority sizes="420px" unoptimized={!canOptimizeImage(media)} className="object-cover object-top" />
           </div>
         ) : null}
       </div>
