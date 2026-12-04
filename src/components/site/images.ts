@@ -4,9 +4,9 @@ import type { PortfolioProject, Service } from "@/server/repos/content";
 export const PHOTOS = {
   hero: "/hero-bg/home-hero.png",
   web: "/service/web.png",
-  app: "/service/app.png",
+  app: "/work/app.png",
   design: "/about/about-design.jpeg",
-  workspace: "/about/about-workspace.jpeg",
+  workspace: "/work/work-card.png",
   team: "/home/faq.png",
 };
 export const PROJECT_FALLBACKS = ["/project/project-01.avif", "/project/project-02.avif", "/project/project-03.avif", "/project/techcool.avif"];
