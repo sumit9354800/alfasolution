@@ -3,7 +3,7 @@ import type { PortfolioProject, Service } from "@/server/repos/content";
 /** Studio photos and project screenshots shipped in /public, used as fallbacks. */
 export const PHOTOS = {
   hero: "/hero-bg/home-hero.png",
-  web: "/work/web.png",
+  web: "/service/web.png",
   app: "/service/app.png",
   design: "/about/about-design.jpeg",
   workspace: "/about/about-workspace.jpeg",

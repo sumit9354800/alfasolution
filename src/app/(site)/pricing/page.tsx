@@ -235,7 +235,7 @@ export default async function PricingPage() {
       <section className="border-t border-line bg-white">
         <div className="container-site py-16 sm:py-20">
           <div className="relative mb-12 aspect-[21/8] overflow-hidden rounded-[var(--radius-frame)]">
-            <Image src={PHOTOS.team} alt="Our team estimating a client project" fill sizes="(max-width: 1280px) 100vw, 1200px" className="object-cover" />
+            <Image src={'/service/service-bg.png'} alt="Our team estimating a client project" fill sizes="(max-width: 1280px) 100vw, 1200px" className="object-cover" />
           </div>
           <div className="max-w-2xl">
             <h2 className="display-md">
@@ -327,3 +327,5 @@ export default async function PricingPage() {
     </>
   );
 }
+
+
