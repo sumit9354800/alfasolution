@@ -130,7 +130,7 @@ export default async function CareersPage({ searchParams }: Props) {
       </section>
 
       <section className="bg-white">
-        <div className="container-site grid gap-12 py-16 sm:py-20 lg:grid-cols-[0.7fr_1.3fr]">
+        <div className="container-site grid gap-12 py-16 sm:py-20 lg:grid-cols-[0.7fr_1.3fr] [&>*]:min-w-0">
           <div>
             <h2 className="display-md">Don’t see your role?</h2>
             <p className="mt-4 text-slate">Send a general application. Tell us what you do best and show us something you’ve built.</p>

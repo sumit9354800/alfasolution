@@ -28,7 +28,7 @@ export function ProjectCard({ project, priority = false }: { project: PortfolioP
         ) : null}
       </div>
       <div className="mt-5 flex items-start justify-between gap-4">
-        <div>
+        <div className="min-w-0">
           <h3 className="text-xl">
             <Link href={`/work/${project.slug}`} className="after:absolute after:inset-0">
               {project.title}
@@ -39,7 +39,7 @@ export function ProjectCard({ project, priority = false }: { project: PortfolioP
             {project.year ? `, ${project.year}` : ""}
           </p>
         </div>
-        {project.live_url ? <span className="shrink-0 pt-1 text-sm text-slate">{hostOf(project.live_url)}</span> : null}
+        {project.live_url ? <span className="hidden max-w-[45%] truncate pt-1 text-sm text-slate sm:block">{hostOf(project.live_url)}</span> : null}
       </div>
     </article>
   );

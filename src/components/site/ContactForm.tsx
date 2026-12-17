@@ -120,7 +120,7 @@ export function ContactForm({ services, defaultService, source = "contact" }: { 
   const err = (key: string) => errors[key]?.[0];
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
       <div>
         <label htmlFor="name" className="field-label">Your name</label>
         <input id="name" name="name" required autoComplete="name" className="input" aria-invalid={Boolean(err("name"))} />

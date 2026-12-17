@@ -83,7 +83,7 @@ export function ApplyForm({ jobId, jobTitle }: { jobId?: number; jobTitle?: stri
   };
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate encType="multipart/form-data" className="grid gap-5 sm:grid-cols-2">
+    <form ref={formRef} onSubmit={onSubmit} noValidate encType="multipart/form-data" className="grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
       {field("fullName", "Full name", { required: true, autoComplete: "name" })}
       {field("email", "Email", { required: true, type: "email", autoComplete: "email" })}
       {field("phone", "Phone", { required: true, type: "tel", autoComplete: "tel" })}

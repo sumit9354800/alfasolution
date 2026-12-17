@@ -152,7 +152,7 @@ export function CheckoutForm(props: Props) {
         </fieldset>
       ) : null}
 
-      <fieldset className="grid gap-5 sm:grid-cols-2">
+      <fieldset className="grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
         <legend className="mb-3 text-lg font-semibold">Billing details</legend>
         {field("name", "Full name", { required: true, autoComplete: "name" })}
         {field("email", "Email", { required: true, type: "email", autoComplete: "email" })}

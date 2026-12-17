@@ -32,7 +32,7 @@ export default async function ServicesPage() {
     <>
       <PageIntro
         image={PHOTOS.workspace}
-        media={"service/service-card.png"}
+        media={PHOTOS.app}
         mediaAlt="Mobile app and dashboard designs"
         crumbs={[{ label: "Services" }]}
         title="Website, app & software development services in India"
@@ -43,7 +43,7 @@ export default async function ServicesPage() {
           {services.length ? (
             <ul className="space-y-16 sm:space-y-24">
               {services.map((service, index) => (
-                <li key={service.id} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+                <li key={service.id} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16 [&>*]:min-w-0">
                   <Link
                     href={`/services/${service.slug}`}
                     className={`group relative block aspect-[16/10] overflow-hidden rounded-[var(--radius-frame)] ${index % 2 ? "lg:order-2" : ""}`}
@@ -76,7 +76,7 @@ export default async function ServicesPage() {
                         ))}
                       </ul>
                     ) : null}
-                    <Link href={`/services/${service.slug}`} className="btn btn-dark mt-8">
+                    <Link href={`/services/${service.slug}`} className="btn btn-dark mt-8 max-w-full !whitespace-normal text-center">
                       Explore {service.title.toLowerCase()}
                     </Link>
                   </div>
