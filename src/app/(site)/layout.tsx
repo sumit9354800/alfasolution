@@ -4,6 +4,7 @@ import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { JsonLd } from "@/components/site/JsonLd";
 import { getSetting } from "@/server/settings";
 import { env } from "@/server/env";
+import { MobileTabBar } from "@/components/site/MobileTabBar";
 
 // Every public page reads live content from MySQL, so admin edits show up immediately.
 export const dynamic = "force-dynamic";
@@ -23,6 +24,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <SiteHeader />
       <main id="main">{children}</main>
       <SiteFooter />
+      <div className="h-20 md:hidden" aria-hidden="true" />
+      <MobileTabBar />
       {general.whatsapp ? <WhatsAppButton number={general.whatsapp} /> : null}
       <JsonLd
         data={{
