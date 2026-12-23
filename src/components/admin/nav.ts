@@ -39,6 +39,7 @@ export const ADMIN_NAV: NavGroup[] = [
     items: [
       { label: "Careers", href: "/admin/careers", permission: "careers.manage", icon: "Briefcase" },
       { label: "Applicants", href: "/admin/careers/applications", permission: "careers.manage", icon: "UserCheck" },
+      { label: "Employees", href: "/admin/employees", permission: "employees.manage", icon: "IdCard" },
     ],
   },
   {

@@ -43,7 +43,11 @@ const nextConfig: NextConfig = {
   // appear immediately and builds never need a database connection.
   cacheComponents: false,
   poweredByHeader: false,
-  serverExternalPackages: ["mysql2", "bcryptjs"],
+  serverExternalPackages: ["mysql2", "bcryptjs", "sharp"],
+  // Files read at runtime by the ID card PDF; listed so hosting (e.g. Vercel) ships them with the route.
+  outputFileTracingIncludes: {
+    "/api/admin/employees/[id]/card": ["./assets/fonts/**", "./public/images/logo-white.png", "./public/images/logo-black.png"],
+  },
   // Bundle the HTML sanitizer and its postcss dependency into the build so it never
   // depends on how node_modules is laid out on the host (Hostinger).
   transpilePackages: ["sanitize-html", "postcss"],

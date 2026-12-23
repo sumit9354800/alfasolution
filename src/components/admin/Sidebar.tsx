@@ -6,11 +6,11 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
   Briefcase, CreditCard, FileText, FolderKanban, History, Image as ImageIcon, Inbox, Layers, LayoutDashboard, LogOut, Menu,
-  MonitorPlay, Newspaper, PanelsTopLeft, Settings, ShieldCheck, Tag, UserCheck, Users, X, ExternalLink, KeyRound,
+  MonitorPlay, Newspaper, PanelsTopLeft, Settings, ShieldCheck, Tag, UserCheck, Users, IdCard, X, ExternalLink, KeyRound,
 } from "lucide-react";
 import type { NavGroup } from "./nav";
 
-const ICONS = { Briefcase, CreditCard, FileText, FolderKanban, History, Image: ImageIcon, Inbox, Layers, LayoutDashboard, MonitorPlay, Newspaper, PanelsTopLeft, Settings, ShieldCheck, Tag, UserCheck, Users };
+const ICONS = { Briefcase, CreditCard, FileText, FolderKanban, History, Image: ImageIcon, Inbox, Layers, LayoutDashboard, MonitorPlay, Newspaper, PanelsTopLeft, Settings, ShieldCheck, Tag, UserCheck, Users, IdCard };
 
 export function Sidebar({ groups, user, logout, badges }: { groups: NavGroup[]; user: { name: string; email: string; roleLabel: string }; logout: () => Promise<void>; badges: Record<string, number> }) {
   const pathname = usePathname();

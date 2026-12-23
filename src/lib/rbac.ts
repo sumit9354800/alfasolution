@@ -17,6 +17,7 @@ export type Permission =
   | "blog.manage"
   | "portfolio.manage"
   | "careers.manage"
+  | "employees.manage"
   | "enquiries.manage"
   | "clients.manage"
   | "finance.manage"
@@ -30,6 +31,7 @@ const ALL: Permission[] = [
   "blog.manage",
   "portfolio.manage",
   "careers.manage",
+  "employees.manage",
   "enquiries.manage",
   "clients.manage",
   "finance.manage",
@@ -42,7 +44,7 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
   super_admin: ALL,
   admin: ALL.filter((permission) => permission !== "users.manage"),
   editor: ["dashboard.view", "content.manage", "blog.manage", "portfolio.manage"],
-  hr: ["dashboard.view", "careers.manage"],
+  hr: ["dashboard.view", "careers.manage", "employees.manage"],
   accounts: ["dashboard.view", "enquiries.manage", "clients.manage", "finance.manage"],
 };
 
