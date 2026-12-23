@@ -135,7 +135,7 @@ export default async function CareersPage({ searchParams }: Props) {
             <h2 className="display-md">Don’t see your role?</h2>
             <p className="mt-4 text-slate">Send a general application. Tell us what you do best and show us something you’ve built.</p>
             <div className="relative mt-8 hidden aspect-[4/5] overflow-hidden rounded-[var(--radius-frame)] lg:block">
-              <Image src={PHOTOS.app} alt="" fill sizes="380px" className="object-cover" />
+              <Image src={PHOTOS.design} alt="" fill sizes="380px" className="object-cover" />
             </div>
           </div>
           <ApplyForm />
