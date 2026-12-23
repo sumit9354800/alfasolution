@@ -11,9 +11,9 @@ export async function POST(request: Request) {
   try {
     if (!isSameOrigin(request)) return jsonError("Request blocked.", 403);
     const user = await requirePermission("dashboard.view");
-    if (!["content.manage", "blog.manage", "portfolio.manage"].some((p) => can(user.role, p as never))) throw new AuthError();
+    if (!["content.manage", "blog.manage", "portfolio.manage", "employees.manage"].some((p) => can(user.role, p as never))) throw new AuthError();
     if (!(await rateLimit(`upload:${user.id}`, 60, 600))) return jsonError("Too many uploads. Wait a few minutes.", 429);
-    if (Number(request.headers.get("content-length") ?? 0) > IMAGE_MAX_BYTES + 100_000) return jsonError("Images must be 5 MB or smaller.", 413);
+    if (Number(request.headers.get("content-length") ?? 0) > IMAGE_MAX_BYTES + 100_000) return jsonError("Images must be 4 MB or smaller.", 413);
 
     const form = await request.formData();
     const file = form.get("file");

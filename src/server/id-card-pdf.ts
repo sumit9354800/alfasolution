@@ -7,7 +7,7 @@ import QRCode from "qrcode";
 import sharp from "sharp";
 import { formatDate, initials } from "@/lib/format";
 import { getSetting } from "./settings";
-import { resolveInside } from "./storage";
+import { readStored } from "./storage";
 import { verifyUrl, type Employee } from "./repos/employees";
 import { env } from "./env";
 
@@ -27,6 +27,8 @@ const WHITE = rgb(1, 1, 1);
 // Fixed file names (not built from variables) so the build only packages these files.
 const font = (file: string) => readFile(path.join(process.cwd(), "assets", "fonts", file));
 const image = (file: string) => readFile(path.join(process.cwd(), "public", "images", file));
+// Authorised signatory (white ink on transparent). Kept outside /public so it can't be downloaded from the website.
+const signatureFile = () => readFile(path.join(process.cwd(), "assets", "signature.png")).catch(() => null);
 
 type Fonts = { name: PDFFont; heading: PDFFont; body: PDFFont; bodyBold: PDFFont };
 
@@ -77,7 +79,7 @@ async function loadPhoto(src: string | null): Promise<Buffer | null> {
   try {
     let input: Buffer;
     if (src.startsWith("/media/")) {
-      input = await readFile(resolveInside("public", decodeURIComponent(src.slice("/media/".length))));
+      input = (await readStored("public", decodeURIComponent(src.slice("/media/".length)))).buffer;
     } else if (src.startsWith("/")) {
       // A file in /public: read it from disk when it's there (local, Hostinger); on hosts that serve
       // /public from a CDN instead (Vercel), fetch it from the live site.
@@ -181,7 +183,7 @@ function drawFront(page: PDFPage, e: Employee, f: Fonts, logo: PDFImage, photo: 
 
 /* ---------- back ---------- */
 
-function drawBack(page: PDFPage, e: Employee, f: Fonts, logoDark: PDFImage, company: { name: string; address: string; phone: string; email: string }, site: string) {
+function drawBack(page: PDFPage, e: Employee, f: Fonts, logoDark: PDFImage, signature: PDFImage | null, company: { name: string; address: string; phone: string; email: string }, site: string) {
   page.drawRectangle({ x: 0, y: 0, width: W, height: H, color: WHITE });
 
   // Navy base with a curved top edge, mirroring the front
@@ -229,6 +231,12 @@ function drawBack(page: PDFPage, e: Employee, f: Fonts, logoDark: PDFImage, comp
     text(page, line, { x: 27, top: noteTop, size: 5, font: f.body, color: rgb(0.78, 0.8, 0.85), align: "center" });
     noteTop += 2.5;
   }
+  if (signature) {
+    // Fit inside 18 × 8 mm, sitting on the signature line
+    const scale = Math.min(X(18) / signature.width, X(8) / signature.height);
+    const sw = signature.width * scale;
+    page.drawImage(signature, { x: X(38) - sw / 2, y: Y(78.9), width: sw, height: signature.height * scale });
+  }
   page.drawLine({ start: { x: X(28), y: Y(78.4) }, end: { x: X(48), y: Y(78.4) }, thickness: 0.6, color: COPPER_LIGHT });
   text(page, "Authorised Signatory", { x: 38, top: 81.4, size: 5.4, font: f.body, color: WHITE, align: "center" });
   text(page, e.emp_code, { x: 6, top: 81.4, size: 6.2, font: f.bodyBold, color: COPPER_LIGHT });
@@ -242,7 +250,7 @@ export async function renderIdCardPdf(employee: Employee) {
   doc.setTitle(`ID card — ${employee.full_name} (${employee.emp_code})`);
   doc.setAuthor(general.companyName || "Alfa Solution");
 
-  const [bold800, bold700, regular, semibold, logoWhite, logoBlack, photoPng, qrPng] = await Promise.all([
+  const [bold800, bold700, regular, semibold, logoWhite, logoBlack, photoPng, qrPng, signaturePng] = await Promise.all([
     font("BricolageGrotesque-800.ttf"),
     font("BricolageGrotesque-700.ttf"),
     font("InstrumentSans-400.ttf"),
@@ -251,6 +259,7 @@ export async function renderIdCardPdf(employee: Employee) {
     image("logo-black.png"),
     loadPhoto(employee.photo),
     QRCode.toBuffer(verifyUrl(employee.verify_token), { type: "png", errorCorrectionLevel: "M", margin: 0, width: 600, color: { dark: "#191D27", light: "#FFFFFF" } }),
+    signatureFile(),
   ]);
 
   const fonts: Fonts = {
@@ -261,6 +270,7 @@ export async function renderIdCardPdf(employee: Employee) {
   };
   const [logoW, logoB, qr] = await Promise.all([doc.embedPng(logoWhite), doc.embedPng(logoBlack), doc.embedPng(qrPng)]);
   const photo = photoPng ? await doc.embedPng(photoPng) : null;
+  const signature = signaturePng ? await doc.embedPng(signaturePng) : null;
   const site = new URL(env.siteUrl).host;
 
   drawFront(doc.addPage([W, H]), employee, fonts, logoW, photo, qr, site);
@@ -269,6 +279,7 @@ export async function renderIdCardPdf(employee: Employee) {
     employee,
     fonts,
     logoB,
+    signature,
     { name: general.companyName || "Alfa Solution", address: general.address || "", phone: general.phone || "", email: general.email || "" },
     site
   );

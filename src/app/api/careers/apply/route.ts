@@ -11,7 +11,7 @@ export async function POST(request: Request) {
   try {
     if (!isSameOrigin(request)) return jsonError("Request blocked.", 403);
     const length = Number(request.headers.get("content-length") ?? 0);
-    if (length > RESUME_MAX_BYTES + 200_000) return jsonError("Your CV must be 5 MB or smaller.", 413, { errors: { resume: ["Your CV must be 5 MB or smaller."] } });
+    if (length > RESUME_MAX_BYTES + 200_000) return jsonError("Your CV must be 4 MB or smaller.", 413, { errors: { resume: ["Your CV must be 4 MB or smaller."] } });
 
     const ip = ipFromHeaders(request.headers);
     if (!(await rateLimit(`apply:${ip}`, 5, 3600))) return jsonError("Too many applications from your connection. Please try again later.", 429);

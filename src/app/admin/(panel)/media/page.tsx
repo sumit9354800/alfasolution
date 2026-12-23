@@ -10,7 +10,7 @@ export default async function MediaPage() {
   const media = await listMedia();
   return (
     <>
-      <PageHeader title="Media" description="Images uploaded for pages, posts and projects. JPG, PNG, WebP, AVIF or GIF up to 5 MB." />
+      <PageHeader title="Media" description="Images uploaded for pages, posts and projects. JPG, PNG, WebP, AVIF or GIF up to 4 MB." />
       <Card className="mb-6"><MediaUploader /></Card>
       {media.length ? (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

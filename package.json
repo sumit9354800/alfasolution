@@ -11,7 +11,8 @@
     "db:migrate": "node scripts/db-migrate.mjs",
     "db:seed": "node scripts/db-seed.mjs",
     "db:setup": "npm run db:migrate && npm run db:seed",
-    "admin:create": "node scripts/create-admin.mjs"
+    "admin:create": "node scripts/create-admin.mjs",
+    "storage:import": "node scripts/storage-import.mjs"
   },
   "dependencies": {
     "@marsidev/react-turnstile": "^1.6.3",
@@ -22,6 +23,7 @@
     "@tiptap/pm": "^3.35.0",
     "@tiptap/react": "^3.35.0",
     "@tiptap/starter-kit": "^3.35.0",
+    "@vercel/blob": "^3.0.1",
     "bcryptjs": "^3.0.3",
     "dotenv": "^18.0.10",
     "lucide-react": "^1.76.0",

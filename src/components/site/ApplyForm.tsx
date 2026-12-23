@@ -23,8 +23,8 @@ export function ApplyForm({ jobId, jobTitle }: { jobId?: number; jobTitle?: stri
       setErrors({ resume: ["Attach your CV as a PDF, DOC or DOCX file."] });
       return;
     }
-    if (resume.size > 5 * 1024 * 1024) {
-      setErrors({ resume: ["Your CV must be 5 MB or smaller."] });
+    if (resume.size > 4 * 1024 * 1024) {
+      setErrors({ resume: ["Your CV must be 4 MB or smaller."] });
       return;
     }
     if (!captcha) {
@@ -96,7 +96,7 @@ export function ApplyForm({ jobId, jobTitle }: { jobId?: number; jobTitle?: stri
         <span className="field-label" id="resume-label">CV / résumé</span>
         <label className={`input flex cursor-pointer items-center gap-2 ${err("resume") ? "!border-danger" : ""}`}>
           <FileText size={16} className="shrink-0 text-slate" aria-hidden="true" />
-          <span className={`truncate ${fileName ? "text-ink" : "text-mist"}`}>{fileName || "Choose a PDF, DOC or DOCX (max 5 MB)"}</span>
+          <span className={`truncate ${fileName ? "text-ink" : "text-mist"}`}>{fileName || "Choose a PDF, DOC or DOCX (max 4 MB)"}</span>
           <input
             name="resume"
             type="file"

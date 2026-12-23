@@ -15,7 +15,7 @@ export default async function SettingsPage() {
     ["Email (Resend)", Boolean(env.mail.apiKey && env.mail.from), env.mail.apiKey ? `Sending from ${env.mail.from}; notifications to ${env.mail.to ?? "—"}` : "Set RESEND_API_KEY, CONTACT_FROM_EMAIL and CONTACT_TO_EMAIL"],
     ["Razorpay payments", rz.configured, rz.configured ? `${rz.keyId?.startsWith("rzp_live") ? "Live" : "Test"} mode · key ${rz.keyId}` : "Set RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET"],
     ["Razorpay webhook", Boolean(rz.webhookSecret), rz.webhookSecret ? `Endpoint: ${env.siteUrl}/api/payments/webhook` : "Set RAZORPAY_WEBHOOK_SECRET and add the webhook in Razorpay"],
-    ["File storage", true, env.storageDir],
+    ["File storage", true, "MySQL database (uploads work on every host)"],
     ["Environment", true, `${isProduction ? "Production" : "Development"} · ${env.siteUrl}`],
   ];
   return (
